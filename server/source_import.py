@@ -39,7 +39,7 @@ def needs_plugin_authentication(api_method):
             return web_error(401, "User not logged in.")
 
         # Identify plugin and auth token from request params
-        auth_token = session["user"].plugins
+        auth_token = userdata().plugins
         source = str(kwargs.get("source"))
 
         # Get correct plugin subtoken from auth token
