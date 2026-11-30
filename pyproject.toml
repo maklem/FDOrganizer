@@ -42,9 +42,9 @@ dev = [
     "pre-commit==4.2.0",
     "pytest==9.1.1",
     "pytest-playwright==0.8.0",
-    "ruff==0.17.3",
+    "ruff==0.17.6",
     "testcontainers==4.14.2",
-    "ty==0.0.95",
+    "ty==0.0.114",
     "bandit==1.9.4",
 ]
 
