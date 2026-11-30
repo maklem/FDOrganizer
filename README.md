@@ -251,6 +251,7 @@ Der FDOrganizer (kurz für Forschungsdatenorganizer) ist eine Webapplikation, di
 * Virtual Environment für die App ist vorhanden
 * CouchDB-Instanz ist vorhanden
 * CouchDB-Nutzer mit Berechtigung zum Anlegen von Datenbanken ist verfügbar
+* Redis-Instanz läuft auf localhost (oder ist über Umgebungsvariable `REDIS_HOST` gesetzt.)
 
 #### Installation
 
