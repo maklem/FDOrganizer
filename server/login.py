@@ -306,7 +306,8 @@ def nonce_matches(id_token_str: Any, expected_nonce: str) -> bool:
     if not isinstance(id_token_str, str):
         return False
     try:
-        token = BearerToken(id_token=id_token_str)
+        # an "empty" access token is required by api.
+        token = BearerToken(access_token="", id_token=id_token_str)  # nosec B106
     except InvalidIdToken:
         return False
     if not isinstance(token.id_token, IdToken):
