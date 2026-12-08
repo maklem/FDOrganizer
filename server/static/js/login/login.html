@@ -2,7 +2,7 @@
     <TopBanner></TopBanner>
     <h2>{{ $t('login.title') }}<LocaleSwitch></LocaleSwitch></h2>
     <div class="content">
-        <div v-html="store.consent"></div>
+        <LoginConsent></LoginConsent>
         <form v-if="store.selectedOrganisation !== undefined && !store.loading.organisations">
             <LabeledInput
                 id="organisation-selector"

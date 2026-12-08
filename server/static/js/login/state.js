@@ -11,21 +11,14 @@ export const store = reactive({
         button: false,
         organisations: false
     },
-    consent: "",
     setPassword,
     setUsername,
     loginOIDC,
     loginKeycloak,
     loginLocal,
     getOrganisations,
-    selectOrganisation,
-    loadConsent
+    selectOrganisation
 });
-
-async function loadConsent() {
-    let json = await get("/info/consent")
-    store.consent = json.html
-}
 
 async function getOrganisations() {
     store.loading.organisations = true;
