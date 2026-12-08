@@ -104,16 +104,23 @@ def navtos():
 
 @APP.route("/info/consent")
 def navconsent():
-    CONSENT_FILE = "data-consent.html"
-    try:
-        with open(CONSENT_FILE) as f:
-            data = f.read()
-    except jinja2.exceptions.TemplateNotFound:
-        APP.logger.error(
-            f"Consent text not found. Please add your terms as '{CONSENT_FILE}'"
+    CONSENT_FILES = {"de": "data-consent.de.html", "en": "data-consent.en.html"}
+    messages = {}
+    for locale, filename in CONSENT_FILES.items():
+        try:
+            with open(filename) as f:
+                data = f.read()
+            messages[locale] = data
+        except FileNotFoundError:
+            APP.logger.error(
+                f"Consent text not found. Please add your terms for '{locale}' as '{filename}'"
+            )
+    if len(messages) == 0:
+        messages["en"] = (
+            "Data Protection Agreement not found.<br />Please ask your administrator."
         )
-        data = ""
-    return {"html": data}
+
+    return messages
 
 
 @APP.route("/package")

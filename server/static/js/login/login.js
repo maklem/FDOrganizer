@@ -7,6 +7,7 @@ import TopBanner from "../top-banner/top-banner.js";
 import LabeledInput from "../labeled-input/labeled-input.js";
 import Footer from "../footer/footer.js";
 import LocaleSwitch from "../locale-switch/locale-switch.js";
+import LoginConsent from "../login-consent/login-consent.js";
 
 import { vue_i18n } from "../i18n.js";
 
@@ -17,6 +18,7 @@ createApp({
         TopBanner,
         Button,
         LabeledInput,
+        LoginConsent,
         Footer,
         LocaleSwitch
     },
@@ -31,9 +33,8 @@ createApp({
         }
     },
     async mounted() {
-        let consent = store.loadConsent()
         let org = store.getOrganisations()
-        await consent, org
+        await org
     },
     template
 }).use(vue_i18n).mount('#app-container')

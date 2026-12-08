@@ -8,7 +8,7 @@ const language = ls_language ? ls_language : "en";
 
 const i18n = createI18n({
     locale: language,
-    fallbackLocale: "de",
+    fallbackLocale: ["de", "en"],
     globalInjection: true,
     messages: {
         de, en
